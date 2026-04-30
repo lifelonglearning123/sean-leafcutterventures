@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insights — Leafcutter Ventures</title>
+<meta name="description" content="Field notes from inside the Sprint. Operating playbooks, diagnostics, and post-mortems for UK SME founders.">
+<meta name="theme-color" content="#0E2E22">
+<link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/css/styles.css">
+<style>
+  .insights-grid {
+    display: grid; grid-template-columns: 1fr; gap: 0;
+    border-top: 1px solid var(--rule);
+  }
+  @media (min-width: 800px) {
+    .insights-grid { grid-template-columns: repeat(2, 1fr); border-right: 1px solid var(--rule); }
+  }
+  @media (min-width: 1100px) {
+    .insights-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .post {
+    padding: 2.4rem 0;
+    border-bottom: 1px solid var(--rule);
+    display: flex; flex-direction: column;
+    transition: background 0.3s ease, padding 0.3s ease;
+  }
+  @media (min-width: 800px) {
+    .post {
+      padding: 2.4rem 1.8rem;
+      border-left: 1px solid var(--rule);
+    }
+    .post:nth-child(2n+1) { border-left: 0; }
+  }
+  @media (min-width: 1100px) {
+    .post:nth-child(2n+1) { border-left: 1px solid var(--rule); }
+    .post:nth-child(3n+1) { border-left: 0; }
+  }
+  .post:hover { background: var(--paper-deep); }
+
+  .post .meta {
+    font-family: var(--mono); font-size: 0.7rem;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 1.4rem;
+    display: flex; gap: 0.7rem; align-items: center;
+  }
+  .post .meta .cat { color: var(--forest); font-weight: 500; }
+  .post .meta .dot { color: var(--rule-strong); }
+
+  .post h3 {
+    font-family: var(--serif);
+    font-weight: 380;
+    font-variation-settings: "opsz" 144, "SOFT" 50;
+    font-size: 1.45rem;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    margin-bottom: 0.8rem;
+  }
+  .post p {
+    color: var(--muted); font-size: 0.94rem;
+    margin: 0 0 1.4rem;
+  }
+  .post .read {
+    margin-top: auto;
+    font-family: var(--mono); font-size: 0.74rem;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink);
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .post:hover .read .arrow { transform: translateX(3px); }
+  .post .read .arrow { transition: transform 0.3s ease; }
+
+  .featured {
+    border: 1px solid var(--rule-strong);
+    padding: clamp(2rem, 4vw, 3.5rem);
+    background: var(--ink);
+    color: var(--paper);
+    margin-bottom: 4rem;
+    --logo-bg: var(--ink);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  @media (min-width: 900px) {
+    .featured { grid-template-columns: 1.2fr 1fr; gap: 5rem; align-items: end; }
+  }
+  .featured .meta { color: color-mix(in srgb, var(--paper) 60%, transparent); }
+  .featured .meta .cat { color: var(--citron); }
+  .featured h2 {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    color: var(--paper);
+    line-height: 1.1;
+  }
+  .featured h2 em { color: var(--citron); }
+  .featured p { color: color-mix(in srgb, var(--paper) 75%, transparent); font-size: 1.02rem; max-width: 50ch; margin-bottom: 0; }
+  .featured .read { color: var(--citron); }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="Leafcutter Ventures home">
+      <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M 46.5 7.2 C 54.1 11.8 58.2 20.1 56.8 28.7 C 56.0 33.5 53.5 37.6 50.2 40.6 L 53.8 36.0 L 46.4 36.0 L 50.0 41.6 C 45.8 45.4 39.9 47.5 33.6 47.0 C 22.4 46.0 13.6 36.7 13.0 25.6 C 12.6 17.6 17.0 10.6 23.9 7.4 C 31.5 3.9 39.6 3.1 46.5 7.2 Z" fill="currentColor"/>
+        <path d="M 22 38 L 48 12" stroke="var(--logo-bg, #F4EFE6)" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="20" cy="55" r="2.6" fill="currentColor"/>
+        <circle cx="30" cy="57" r="3.4" fill="currentColor"/>
+        <circle cx="42" cy="56" r="2.6" fill="currentColor"/>
+        <path d="M 17.5 53 L 14.5 50 M 17.5 53 L 13.5 53.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-word"><b>Leafcutter</b><small>Ventures</small></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="sprint.html">The Sprint</a></li>
+        <li><a href="diagnostic.html">Diagnostic</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="insights.html" aria-current="page">Insights</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-ghost nav-cta" href="index.html#engage">Book a Call <span class="arrow">→</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-mobile" aria-label="Toggle navigation"><span></span></button>
+  </div>
+  <div id="nav-mobile" class="nav-mobile">
+    <ul>
+      <li><a href="sprint.html">The Sprint</a></li>
+      <li><a href="diagnostic.html">Diagnostic</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="insights.html">Insights</a></li>
+      <li><a href="index.html#engage">Book a Call</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="page-breadcrumb reveal">
+      <a href="index.html">Leafcutter</a><span class="sep">/</span><span>Insights</span>
+    </div>
+    <h1 class="reveal delay-1">
+      Field notes<br>from <em>inside</em> the Sprint.
+    </h1>
+    <p class="lede reveal delay-2">
+      Operating playbooks, diagnostics, and post-mortems written for UK SME founders. Short. Specific. No fluff. New entries roughly fortnightly.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <a class="featured reveal" href="#">
+      <div>
+        <div class="meta">
+          <span class="cat">/ Field guide</span>
+          <span class="dot">·</span>
+          <span>14 min read</span>
+        </div>
+        <h2>The Leaky Bucket Audit — twelve questions every founder should answer <em>before</em> hiring a marketing agency.</h2>
+      </div>
+      <div>
+        <p>
+          Most marketing engagements fail not because the agency is bad, but because the business hiring them can't absorb growth. Twelve diagnostic questions to run on yourself before signing the next agency contract.
+        </p>
+        <span class="read">Read the field guide <span class="arrow">→</span></span>
+      </div>
+    </a>
+
+    <div class="insights-grid reveal delay-1">
+      <article class="post">
+        <div class="meta"><span class="cat">/ Operations</span><span class="dot">·</span><span>April 2026</span></div>
+        <h3>Why your forecast is wrong by 40% — and what to fix first</h3>
+        <p>Pipeline hygiene isn't a sales problem. It's an operating cadence problem. A walk-through of the three weekly disciplines that move forecast accuracy from 60% to 85% in a quarter.</p>
+        <span class="read">Read · 7 min <span class="arrow">→</span></span>
+      </article>
+      <article class="post">
+        <div class="meta"><span class="cat">/ Finance</span><span class="dot">·</span><span>April 2026</span></div>
+        <h3>The 13-week cash forecast every UK SME should build</h3>
+        <p>A working template plus the operating discipline to make it useful. The version your accountant gives you is a report. The version you build yourself is a steering wheel.</p>
+        <span class="read">Read · 9 min <span class="arrow">→</span></span>
+      </article>
+      <article class="post">
+        <div class="meta"><span class="cat">/ AI &amp; automation</span><span class="dot">·</span><span>March 2026</span></div>
+        <h3>Where AI actually pays back inside an SME — and where it doesn't</h3>
+        <p>A short list of high-payback AI deployments and a longer list of theatrical ones. Filter your roadmap against unit economics, not press releases.</p>
+        <span class="read">Read · 11 min <span class="arrow">→</span></span>
+      </article>
+      <article class="post">
+        <div class="meta"><span class="cat">/ Commercial</span><span class="dot">·</span><span>March 2026</span></div>
+        <h3>Pricing is a margin problem disguised as a sales problem</h3>
+        <p>Three price-rebuild engagements from the last twelve months. None of them needed a new product. All of them needed a different conversation with finance and sales.</p>
+        <span class="read">Read · 8 min <span class="arrow">→</span></span>
+      </article>
+      <article class="post">
+        <div class="meta"><span class="cat">/ Leadership</span><span class="dot">·</span><span>March 2026</span></div>
+        <h3>The founder bottleneck: a diagnostic in five questions</h3>
+        <p>You don't have a hiring problem if every decision still routes back through you. A short test for whether the business has actually delegated or just performed delegation.</p>
+        <span class="read">Read · 6 min <span class="arrow">→</span></span>
+      </article>
+      <article class="post">
+        <div class="meta"><span class="cat">/ Marketing</span><span class="dot">·</span><span>February 2026</span></div>
+        <h3>Forty per cent of your paid budget is buying brand search</h3>
+        <p>How attribution lies, in three case studies. The diagnostic to run before deciding whether to scale paid spend or kill it.</p>
+        <span class="read">Read · 10 min <span class="arrow">→</span></span>
+      </article>
+    </div>
+
+    <p class="reveal delay-2" style="font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 3rem; max-width: 60ch;">
+      → Insights archive launches Q3 2026. Subscribe to the fortnightly note at <a href="mailto:hello@leafcutterventures.co.uk?subject=Subscribe" style="color:var(--ink);text-decoration:underline;text-underline-offset:4px;">hello@leafcutterventures.co.uk</a>.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="index.html" aria-label="Leafcutter Ventures">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M 46.5 7.2 C 54.1 11.8 58.2 20.1 56.8 28.7 C 56.0 33.5 53.5 37.6 50.2 40.6 L 53.8 36.0 L 46.4 36.0 L 50.0 41.6 C 45.8 45.4 39.9 47.5 33.6 47.0 C 22.4 46.0 13.6 36.7 13.0 25.6 C 12.6 17.6 17.0 10.6 23.9 7.4 C 31.5 3.9 39.6 3.1 46.5 7.2 Z" fill="currentColor"/>
+          <path d="M 22 38 L 48 12" stroke="var(--logo-bg, #F4EFE6)" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="20" cy="55" r="2.6" fill="currentColor"/>
+          <circle cx="30" cy="57" r="3.4" fill="currentColor"/>
+          <circle cx="42" cy="56" r="2.6" fill="currentColor"/>
+        </svg>
+        <span class="brand-word"><b>Leafcutter</b><small>Ventures</small></span>
+      </a>
+      <p>A 90-day operational and revenue turnaround for UK businesses that have stopped scaling.</p>
+    </div>
+    <div><h4>The Work</h4><ul><li><a href="sprint.html">The Sprint</a></li><li><a href="diagnostic.html">Diagnostic</a></li><li><a href="index.html#engage">Engage</a></li></ul></div>
+    <div><h4>Firm</h4><ul><li><a href="about.html">About Sean</a></li><li><a href="insights.html">Insights</a></li><li><a href="index.html#engage">Contact</a></li></ul></div>
+    <div><h4>Address</h4><ul><li>United Kingdom</li><li><a href="mailto:hello@leafcutterventures.co.uk">hello@leafcutterventures.co.uk</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span data-year>2026</span> Leafcutter Ventures Ltd</span>
+    <span>The 90-Day Colony Sprint™ — operational + revenue turnaround</span>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

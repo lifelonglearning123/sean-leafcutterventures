@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:ceocoachinginternational.com)",
+      "Bash(python -m http.server 8765)"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-label="Leafcutter Ventures">
+  <!-- Leaf body: asymmetric teardrop, tilted, with a triangular wedge cut from the right edge -->
+  <path d="M 46.5 7.2
+           C 54.1 11.8 58.2 20.1 56.8 28.7
+           C 56.0 33.5 53.5 37.6 50.2 40.6
+           L 53.8 36.0 L 46.4 36.0 L 50.0 41.6
+           C 45.8 45.4 39.9 47.5 33.6 47.0
+           C 22.4 46.0 13.6 36.7 13.0 25.6
+           C 12.6 17.6 17.0 10.6 23.9 7.4
+           C 31.5 3.9 39.6 3.1 46.5 7.2 Z"
+        fill="currentColor"/>
+  <!-- Center vein: thin line through the leaf -->
+  <path d="M 22 38 L 48 12"
+        stroke="var(--logo-bg, #F4EFE6)"
+        stroke-width="1.6"
+        stroke-linecap="round"/>
+  <!-- Ant body: three geometric segments below the leaf, slight diagonal -->
+  <circle cx="20" cy="55" r="2.6" fill="currentColor"/>
+  <circle cx="30" cy="57" r="3.4" fill="currentColor"/>
+  <circle cx="42" cy="56" r="2.6" fill="currentColor"/>
+  <!-- Ant antennae: two tiny strokes -->
+  <path d="M 17.5 53 L 14.5 50 M 17.5 53 L 13.5 53.5"
+        stroke="currentColor"
+        stroke-width="1.1"
+        stroke-linecap="round"/>
+</svg>
