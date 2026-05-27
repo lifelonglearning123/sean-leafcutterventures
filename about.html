@@ -4,12 +4,193 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About Sean Cannon — Leafcutter Ventures</title>
-<meta name="description" content="Sean Cannon is the founder of Leafcutter Ventures. Twenty years operating businesses, two personal exits, fractional COO/CRO across UK SMEs.">
+<meta name="description" content="Sean Cannon — commercial leader and founder-operator. 15+ years scaling UK SMEs. £24M+ investment unlocked, £4.2M grants facilitated, 100+ businesses supported.">
 <meta name="theme-color" content="#0E2E22">
 <link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="assets/css/styles.css">
+<style>
+  /* Page-specific additions, namespaced to about page */
+  .about-hero-grid {
+    display: grid; grid-template-columns: 1fr; gap: 2.4rem;
+    align-items: end;
+  }
+  @media (min-width: 980px) {
+    .about-hero-grid { grid-template-columns: 1.5fr 1fr; gap: 5rem; }
+  }
+  .about-hero-meta {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2rem;
+    padding-top: 1.4rem; border-top: 1px solid var(--rule-strong);
+    font-family: var(--mono); font-size: 0.74rem;
+    letter-spacing: 0.06em; color: var(--muted);
+  }
+  .about-hero-meta dt { color: var(--ink); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
+  .about-hero-meta dd { margin: 0.25rem 0 0; color: var(--ink); font-family: var(--sans); font-size: 0.95rem; letter-spacing: 0; text-transform: none; }
+  .about-hero-meta dd a { border-bottom: 1px solid var(--rule-strong); }
+  .about-hero-meta dd a:hover { border-color: var(--forest); }
+
+  .cap-grid {
+    display: grid; grid-template-columns: 1fr; gap: 1px;
+    background: var(--rule-strong);
+    border: 1px solid var(--rule-strong);
+  }
+  @media (min-width: 720px) { .cap-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1080px) { .cap-grid { grid-template-columns: repeat(3, 1fr); } }
+  .cap {
+    background: var(--paper); padding: 2rem 1.8rem;
+    display: flex; flex-direction: column; gap: 0.7rem;
+    position: relative; transition: background 0.3s ease;
+  }
+  .cap:hover { background: var(--paper-deep); }
+  .cap-num {
+    font-family: var(--mono); font-size: 0.7rem;
+    letter-spacing: 0.18em; color: var(--forest); font-weight: 500;
+  }
+  .cap h3 {
+    font-family: var(--serif); font-weight: 380;
+    font-size: 1.35rem; letter-spacing: -0.02em;
+    font-variation-settings: "opsz" 144, "SOFT" 50;
+  }
+  .cap p { color: var(--muted); font-size: 0.95rem; margin: 0; }
+
+  .toolkit {
+    border: 1px solid var(--rule-strong);
+    padding: 1.8rem;
+    background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--paper-deep) 80%, transparent) 100%);
+  }
+  .toolkit h4 {
+    font-family: var(--mono); font-size: 0.72rem;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--muted); font-weight: 500;
+    margin-bottom: 1.2rem;
+  }
+  .toolkit ul {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column; gap: 0.5rem;
+  }
+  .toolkit ul li {
+    font-size: 0.95rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px dashed var(--rule-strong);
+    display: grid; grid-template-columns: auto 1fr; gap: 0.7rem;
+  }
+  .toolkit ul li::before {
+    content: "→"; font-family: var(--mono); color: var(--forest);
+  }
+  .toolkit ul li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .toolkit-foot {
+    margin-top: 1.4rem; padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--serif); font-style: italic;
+    font-variation-settings: "opsz" 144, "SOFT" 100;
+    color: var(--forest); font-size: 1rem;
+  }
+
+  .experience {
+    display: grid; grid-template-columns: 1fr;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .exp-row {
+    display: grid; grid-template-columns: 1fr;
+    gap: 1.2rem;
+    padding: 2.2rem 0;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  @media (min-width: 880px) {
+    .exp-row { grid-template-columns: 100px 1fr 1.6fr; gap: 3rem; align-items: start; }
+  }
+  .exp-marker {
+    font-family: var(--mono); font-size: 0.78rem;
+    letter-spacing: 0.18em; color: var(--forest); font-weight: 500;
+  }
+  .exp-role h3 {
+    font-family: var(--serif); font-weight: 380;
+    font-size: 1.4rem; letter-spacing: -0.02em;
+    font-variation-settings: "opsz" 144, "SOFT" 50;
+    margin-bottom: 0.3rem;
+  }
+  .exp-role .org {
+    font-family: var(--mono); font-size: 0.78rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .exp-body p { font-size: 1rem; margin: 0 0 0.8em; }
+  .exp-body p:last-child { margin-bottom: 0; }
+  .exp-body ul {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column; gap: 0.55rem;
+    font-size: 0.97rem;
+  }
+  .exp-body ul li {
+    display: grid; grid-template-columns: auto 1fr; gap: 0.7rem;
+  }
+  .exp-body ul li::before {
+    content: "→"; font-family: var(--mono); color: var(--forest);
+  }
+
+  .method {
+    display: grid; grid-template-columns: 1fr; gap: 1px;
+    background: color-mix(in srgb, var(--paper) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--paper) 14%, transparent);
+  }
+  @media (min-width: 760px) { .method { grid-template-columns: repeat(4, 1fr); } }
+  .method-step {
+    background: var(--forest);
+    padding: 2rem 1.6rem;
+    display: flex; flex-direction: column; gap: 0.6rem;
+  }
+  .method-step .num {
+    font-family: var(--mono); font-size: 0.72rem;
+    letter-spacing: 0.18em; color: var(--citron);
+  }
+  .method-step h3 {
+    font-family: var(--serif); font-weight: 380; font-size: 1.4rem;
+    font-style: italic;
+    font-variation-settings: "opsz" 144, "SOFT" 100;
+    color: var(--paper);
+  }
+  .method-step p {
+    color: color-mix(in srgb, var(--paper) 75%, transparent);
+    font-size: 0.93rem;
+  }
+
+  .ed-grid {
+    display: grid; grid-template-columns: 1fr; gap: 2rem;
+  }
+  @media (min-width: 780px) { .ed-grid { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+  .ed-block h3 {
+    font-family: var(--serif); font-weight: 380; font-size: 1.4rem;
+    letter-spacing: -0.02em;
+    font-variation-settings: "opsz" 144, "SOFT" 50;
+    margin-bottom: 0.4rem;
+  }
+  .ed-block .org {
+    font-family: var(--mono); font-size: 0.74rem;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.9rem;
+  }
+  .ed-block p { color: var(--muted); }
+
+  .answer-card {
+    border: 1px solid var(--rule-strong);
+    background: var(--ink);
+    color: var(--paper);
+    padding: 2.2rem 2rem;
+    margin-top: 3rem;
+  }
+  .answer-card .eyebrow { color: color-mix(in srgb, var(--paper) 65%, transparent); margin-bottom: 0.8rem; }
+  .answer-card .eyebrow .slash { color: var(--citron); }
+  .answer-card p {
+    font-family: var(--serif); font-style: italic;
+    font-variation-settings: "opsz" 144, "SOFT" 100;
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    line-height: 1.35; max-width: 60ch;
+    margin: 0;
+  }
+  .answer-card p .hl { color: var(--citron); font-style: italic; }
+</style>
 </head>
 <body>
 
@@ -50,71 +231,370 @@
 
 <main>
 
+<!-- ============================================================
+     PAGE HERO
+     ============================================================ -->
 <section class="page-hero">
   <div class="container">
     <div class="page-breadcrumb reveal">
       <a href="index.html">Leafcutter</a><span class="sep">/</span><span>About</span>
     </div>
-    <h1 class="reveal delay-1">
-      Built and exited.<br><em>Twice.</em>
-    </h1>
-    <p class="lede reveal delay-2">
-      Leafcutter Ventures is a single-operator firm. Sean Cannon does the diagnostic, runs the Sprint, writes the playbook, and does the handover. Engagements are limited because the model demands it.
-    </p>
+
+    <div class="about-hero-grid">
+      <div>
+        <h1 class="reveal delay-1">
+          Sean <em>Cannon</em>.
+        </h1>
+        <p class="lede reveal delay-2" style="margin-top: 1.4rem;">
+          Commercial Leadership · Operational Execution · Revenue Growth &amp; Scale.
+        </p>
+        <p class="reveal delay-3" style="margin-top: 1.4rem; color: var(--muted); max-width: 58ch; font-size: 1.05rem;">
+          Commercially driven business leader and founder-operator with 15+ years scaling businesses across multiple sectors. Track record of owning P&amp;L, building commercial infrastructure, leading cross-functional teams, and delivering revenue and margin growth.
+        </p>
+      </div>
+
+      <dl class="about-hero-meta reveal delay-4">
+        <div><dt>Based</dt><dd>Norwich, UK</dd></div>
+        <div><dt>Capacity</dt><dd>3 sprints / year</dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:sean.cannon@leafcutterventures.co.uk">sean.cannon@leafcutterventures.co.uk</a></dd></div>
+        <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/seancannon/" rel="noopener" target="_blank">/in/seancannon</a></dd></div>
+      </dl>
+    </div>
   </div>
 </section>
 
-<section class="section">
+<!-- ============================================================
+     TRACK RECORD STATS
+     ============================================================ -->
+<section class="stats">
   <div class="container">
-    <div class="about-grid">
-      <div class="reveal">
-        <figure class="portrait">
-          <span class="placeholder-label">Sean Cannon · Portrait</span>
-        </figure>
-        <dl class="about-meta">
-          <dt>Based</dt><dd>United Kingdom</dd>
-          <dt>Capacity</dt><dd>3 sprints / year</dd>
-          <dt>Engagement</dt><dd>Fixed fee, 90 days</dd>
-          <dt>Sectors</dt><dd>Manufacturing · B2B SaaS · Services</dd>
-        </dl>
+    <div class="stats-grid">
+      <div class="stat reveal">
+        <div class="value">£24<sup>M+</sup></div>
+        <span class="label">Investment unlocked</span>
       </div>
-      <div class="prose reveal delay-1">
-        <p>
-          I spent twenty years operating businesses before I started consulting on them. I built and sold two of my own — both UK SMEs, both in unfashionable industries, both unglamorous in their problems and unglamorous in their solutions. The work was: clean the books, fix the pipeline, hire the right people, then fire the wrong tools, and finally — only finally — try to grow.
-        </p>
-        <p>
-          Most of what I learned came from getting the order wrong the first time and right the second time.
-        </p>
-
-        <h2>Why this firm exists</h2>
-        <p>
-          Founders of UK SMEs sit at a strange intersection. Too established for accelerators. Too small for private equity. Too founder-led for institutional advisors. Too profitable to need rescue, too plateaued to break out on the same playbook. Most consultancies and agencies don't help — they sell fuel before fixing the leak, and the founder ends up paying for the lesson.
-        </p>
-        <p>
-          Leafcutter Ventures exists for that founder. The model is borrowed from PE operating partners: walk in, find the leaks, rebuild the operating system, then wire up demand. The discipline that makes it work is the part most consultancies fail at — leaving.
-        </p>
-
-        <h2>How I work</h2>
-        <p>
-          I don't take more than three Sprints in any twelve-month window. I don't sub-contract the work. I don't sell extensions. I'm on-site twice a week with the leadership team and available async the rest of the time. The fee is fixed, paid in three milestones, and disclosed before any commitment.
-        </p>
-        <p>
-          If a Sprint isn't the right intervention for your business, I'll tell you on the call and refer you to someone who is.
-        </p>
-
-        <h2>The brand</h2>
-        <p>
-          Leafcutter ants run one of the most efficient organic infrastructures on earth — colonies that decompose raw input into compound output through specialised, sequenced labour. Every ant has a job; every job earns the next. It's the closest natural metaphor I've found for what a healthy operating system looks like inside a business. Hence the name.
-        </p>
-
-        <p class="signature" style="font-family: var(--serif); font-style: italic; font-size: 1.4rem; margin-top: 2rem; font-variation-settings: 'opsz' 144, 'SOFT' 100; color: var(--forest);">
-          — Sean Cannon, Founder
-        </p>
+      <div class="stat reveal delay-1">
+        <div class="value">£4.2<sup>M</sup></div>
+        <span class="label">Grants facilitated</span>
+      </div>
+      <div class="stat reveal delay-2">
+        <div class="value">£4<sup>M+</sup></div>
+        <span class="label">Ventures built &amp; exited</span>
+      </div>
+      <div class="stat reveal delay-3">
+        <div class="value">100<sup>+</sup></div>
+        <span class="label">Businesses supported</span>
       </div>
     </div>
   </div>
 </section>
 
+<!-- ============================================================
+     CORE CAPABILITIES + TOOLKIT
+     ============================================================ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="reveal">
+        <div class="eyebrow"><span class="slash">/</span> 01 — Capability</div>
+        <h2 style="margin-top: 1.2rem;">
+          Hands-on operator. <em>Owns the outcome.</em>
+        </h2>
+      </div>
+      <p class="lede reveal delay-1">
+        The work spans commercial strategy, operational execution, and financial discipline — applied directly to the business, not from a distance.
+      </p>
+    </div>
+
+    <div class="cap-grid reveal">
+      <div class="cap">
+        <span class="cap-num">/01</span>
+        <h3>Commercial Leadership &amp; P&amp;L Ownership</h3>
+        <p>Owns revenue, margin, pricing, and cash while building the commercial discipline needed for controlled growth.</p>
+      </div>
+      <div class="cap">
+        <span class="cap-num">/02</span>
+        <h3>Operational Leadership &amp; Scaling</h3>
+        <p>Builds the systems, teams, and processes that let businesses scale without breaking.</p>
+      </div>
+      <div class="cap">
+        <span class="cap-num">/03</span>
+        <h3>Business Restructuring &amp; Turnaround</h3>
+        <p>Diagnoses underperformance quickly and drives the changes needed to stabilise and rebuild commercial performance.</p>
+      </div>
+      <div class="cap">
+        <span class="cap-num">/04</span>
+        <h3>Cross-Functional Leadership &amp; Execution</h3>
+        <p>Aligns commercial, operational, financial, and delivery teams around shared priorities and measurable outcomes.</p>
+      </div>
+      <div class="cap">
+        <span class="cap-num">/05</span>
+        <h3>Growth Strategy &amp; Revenue Execution</h3>
+        <p>Turns growth ambition into go-to-market, pricing, and channel strategies that deliver consistent revenue growth.</p>
+      </div>
+      <div class="cap">
+        <span class="cap-num">/06</span>
+        <h3>Founder &amp; Investor Credibility</h3>
+        <p>Has built, funded, and exited businesses and brings operator-level credibility to commercial conversations.</p>
+      </div>
+    </div>
+
+    <div style="margin-top: 3rem; display: grid; grid-template-columns: 1fr; gap: 2rem;" class="reveal delay-2">
+      <div class="toolkit">
+        <h4>Commercial Toolkit</h4>
+        <ul>
+          <li>P&amp;L ownership &amp; financial control</li>
+          <li>Revenue growth &amp; margin management</li>
+          <li>Commercial strategy &amp; pricing</li>
+          <li>CRM, pipeline &amp; sales infrastructure</li>
+          <li>Operational systems &amp; process design</li>
+          <li>Partnership &amp; retail negotiations</li>
+          <li>AI-assisted workflows &amp; automation</li>
+          <li>Team leadership &amp; stakeholder alignment</li>
+        </ul>
+        <div class="toolkit-foot">Builds the systems, leads the teams, and owns the outcomes.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     KEY EXPERIENCE
+     ============================================================ -->
+<section class="section" style="border-top: 1px solid var(--rule);">
+  <div class="container">
+    <div class="section-head">
+      <div class="reveal">
+        <div class="eyebrow"><span class="slash">/</span> 02 — Track Record</div>
+        <h2 style="margin-top: 1.2rem;">
+          Key <em>experience</em>.
+        </h2>
+      </div>
+      <p class="lede reveal delay-1">
+        Founder-led ventures, scaling SMEs, and live commercial environments. The pattern is the same: step in, take ownership, build the discipline, hand it over.
+      </p>
+    </div>
+
+    <div class="experience reveal">
+      <div class="exp-row">
+        <div class="exp-marker">/01</div>
+        <div class="exp-role">
+          <h3>Senior Commercial Advisor &amp; Project Lead</h3>
+          <div class="org">Innovate UK (Exemplas) &amp; Scale Up New Anglia</div>
+        </div>
+        <div class="exp-body">
+          <ul>
+            <li>Provided senior commercial and operational support to 100s of scaling businesses, working directly with founders and leadership teams to improve commercial performance, structure, and growth execution.</li>
+            <li>Designed and led a structured scale-up programme for 100+ SMEs, owning delivery, commercial content, and measurable business outcomes.</li>
+            <li>Directly contributed to £24M+ in investment and £4.2M in grants through structured commercial support and investor-readiness work.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-row">
+        <div class="exp-marker">/02</div>
+        <div class="exp-role">
+          <h3>Interim CEO</h3>
+          <div class="org">Dingley Dell</div>
+        </div>
+        <div class="exp-body">
+          <ul>
+            <li>Appointed into a business with critical operational and commercial gaps; rebuilt the foundations and drove implementation across the organisation.</li>
+            <li>Owned P&amp;L, financial reporting, pricing discipline, and operational performance to create a stable, scalable base.</li>
+            <li>Led full business restructuring and merger process, stabilising operations and rebuilding commercial foundations.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-row">
+        <div class="exp-marker">/03</div>
+        <div class="exp-role">
+          <h3>Chief Commercial Officer</h3>
+          <div class="org">LawnCourt Harvest</div>
+        </div>
+        <div class="exp-body">
+          <ul>
+            <li>Owned full commercial P&amp;L across retail, wholesale, and e-commerce channels.</li>
+            <li>Designed and implemented pricing and margin frameworks adopted across the business.</li>
+            <li>Drove measurable revenue growth through major UK retailers and led the Covid-era pivot to e-commerce.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-row">
+        <div class="exp-marker">/04</div>
+        <div class="exp-role">
+          <h3>Founder &amp; CEO</h3>
+          <div class="org">Cannon &amp; Cannon Group</div>
+        </div>
+        <div class="exp-body">
+          <ul>
+            <li>Scaled from £0 to £4M+ turnover across multiple ventures, owning commercial strategy, team structure, and execution.</li>
+            <li>Secured £1M+ in funding, demonstrating commercial traction and operational credibility to investors.</li>
+            <li>Built supply chains, commercial teams, and operational infrastructure from scratch to support market entry and scale.</li>
+            <li>Led the full exit process — structuring, positioning, and driving commercial negotiation through to completion.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     COMMERCIAL IMPACT — CASE STUDIES
+     ============================================================ -->
+<section class="section" style="border-top: 1px solid var(--rule);">
+  <div class="container">
+    <div class="section-head">
+      <div class="reveal">
+        <div class="eyebrow"><span class="slash">/</span> 03 — Commercial Impact</div>
+        <h2 style="margin-top: 1.2rem;">
+          Selected <em>examples</em>.
+        </h2>
+      </div>
+      <p class="lede reveal delay-1">
+        What changed inside the business — measured against the founder's pre-engagement baseline, not vanity metrics.
+      </p>
+    </div>
+
+    <div class="cases reveal">
+      <article class="case">
+        <div class="case-tag">Case study 01 · GN Surveys</div>
+        <h3 class="case-stat">Commercial control &amp; <em>margin recovery</em></h3>
+        <p class="case-desc">
+          <strong>Situation:</strong> Scaling business with no commercial control infrastructure, inconsistent pricing, and zero margin visibility.<br><br>
+          <strong>Action:</strong> Designed a commercial operating system from scratch — job costing, real-time margin tracking, and automated invoice triggering.<br><br>
+          <strong>Outcome:</strong> Live job-level margin visibility, sharper pricing discipline, and faster invoice cycles within weeks.
+        </p>
+        <div class="case-foot">Operating system installed</div>
+      </article>
+
+      <article class="case">
+        <div class="case-tag">Case study 02 · LawnCourt Harvest</div>
+        <h3 class="case-stat">Covid pivot to <em>e-commerce</em></h3>
+        <p class="case-desc">
+          <strong>Situation:</strong> Covid wiped out 75% of revenue overnight as retail and wholesale channels collapsed.<br><br>
+          <strong>Action:</strong> Pivoted sales and marketing to e-commerce, prioritising Amazon, and drove execution at pace.<br><br>
+          <strong>Outcome:</strong> E-commerce became the dominant channel, Amazon became the largest customer, and the business permanently reduced dependence on traditional retail.
+        </p>
+        <div class="case-foot">Channel mix permanently rebuilt</div>
+      </article>
+
+      <article class="case">
+        <div class="case-tag">Case study 03 · Cannon &amp; Cannon Group</div>
+        <h3 class="case-stat">Zero to <em>£4M+</em>, fully exited</h3>
+        <p class="case-desc">
+          <strong>Situation:</strong> Founder-led ventures requiring full commercial, operational, and supply-chain build-out.<br><br>
+          <strong>Action:</strong> Built supply chains, commercial teams, and operational infrastructure from scratch. Secured £1M+ in funding.<br><br>
+          <strong>Outcome:</strong> Scaled to £4M+ turnover across ventures; led full exit process through to completion.
+        </p>
+        <div class="case-foot">Founder-operator exit</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     HOW I WORK
+     ============================================================ -->
+<section class="section sprint">
+  <div class="container">
+    <div class="section-head">
+      <div class="reveal">
+        <div class="eyebrow"><span class="slash">/</span> 04 — Method</div>
+        <h2 style="margin-top: 1.2rem;">
+          How <em>I work</em>.
+        </h2>
+      </div>
+      <p class="lede reveal delay-1">
+        Every engagement starts with understanding what is actually broken, not what people think is broken. The goal is sustained performance improvement, not just a delivered recommendation.
+      </p>
+    </div>
+
+    <div class="method reveal">
+      <div class="method-step">
+        <span class="num">/01 — Diagnose</span>
+        <h3>Diagnose</h3>
+        <p>Open the books, walk the pipeline, sit in the meetings. Establish what is actually true before changing anything.</p>
+      </div>
+      <div class="method-step">
+        <span class="num">/02 — Redesign</span>
+        <h3>Redesign</h3>
+        <p>Reshape commercial structure, financial discipline, and operating cadence around what the business actually needs.</p>
+      </div>
+      <div class="method-step">
+        <span class="num">/03 — Build</span>
+        <h3>Build</h3>
+        <p>Install the systems — pricing, margin tracking, pipeline discipline, cash control — and embed them with the team.</p>
+      </div>
+      <div class="method-step">
+        <span class="num">/04 — Embed</span>
+        <h3>Embed</h3>
+        <p>Hand over the controls. The business owns the engine. The improvement is sustained, not dependent on me staying.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     EDUCATION + WHY THE FIRM EXISTS
+     ============================================================ -->
+<section class="section" style="border-top: 1px solid var(--rule);">
+  <div class="container">
+    <div class="section-head">
+      <div class="reveal">
+        <div class="eyebrow"><span class="slash">/</span> 05 — Background</div>
+        <h2 style="margin-top: 1.2rem;">Why this <em>firm</em> exists.</h2>
+      </div>
+      <p class="lede reveal delay-1">
+        Founders of UK SMEs sit at a strange intersection — too established for accelerators, too small for institutional advisors, too founder-led for traditional consultancies. Leafcutter Ventures exists for that founder.
+      </p>
+    </div>
+
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="prose" style="font-size: 1rem;">
+          <p>
+            I spent 15+ years operating businesses before formalising the work into Leafcutter Ventures. I built and exited my own ventures, served as Interim CEO inside a business that needed restructuring, ran commercial leadership at a multi-channel manufacturer, and supported 100+ scaling businesses through Innovate UK and Scale Up New Anglia.
+          </p>
+          <p>
+            Most of what I learned came from getting the order wrong the first time and right the second time: clean the books, fix the pipeline, install the discipline, then — only then — try to grow.
+          </p>
+          <p>
+            The model now is borrowed from PE operating partners. Walk in. Find the leaks. Rebuild the operating system. Wire up demand. Then leave — with the engine running on its own.
+          </p>
+          <p class="signature">— Sean Cannon, Founder</p>
+        </div>
+      </div>
+
+      <div class="reveal delay-1">
+        <div class="ed-grid" style="grid-template-columns: 1fr;">
+          <div class="ed-block">
+            <h3>BA (Hons)</h3>
+            <div class="org">University of Edinburgh</div>
+            <p>Undergraduate degree.</p>
+          </div>
+          <div class="ed-block" style="border-top: 1px solid var(--rule); padding-top: 2rem; margin-top: 0.5rem;">
+            <h3>Continuous practice-based development</h3>
+            <div class="org">Operator-led</div>
+            <p>Built across commercial strategy, AI tooling, low-code platforms, venture methodology, and financial modelling — learned through doing, not coursework.</p>
+          </div>
+        </div>
+
+        <div class="answer-card">
+          <div class="eyebrow"><span class="slash">/</span> The core question</div>
+          <p>
+            Can this person step into a scaling business, take ownership of commercial performance and operations, and drive measurable growth? <span class="hl">Yes — and has done so repeatedly</span>, across founder-led businesses, scaling SMEs, and live commercial environments.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CTA
+     ============================================================ -->
 <section class="section cta-final">
   <div class="container">
     <div class="section-head">
@@ -123,7 +603,7 @@
         <h2 style="margin-top:1.2rem;">A 25-minute call. <em>No deck.</em></h2>
       </div>
       <p class="lede reveal delay-1">
-        If your business sounds like the brief on the homepage, the next step is a short call. If it isn't the right fit, you'll hear that on the call too.
+        If your business needs commercial discipline, pipeline that converts, or financial clarity before raising — the next step is a short call. If it isn't the right fit, you'll hear that on the call too.
       </p>
     </div>
     <div class="hero-ctas reveal" style="margin-top: 1rem;">
@@ -152,7 +632,7 @@
     </div>
     <div><h4>The Work</h4><ul><li><a href="sprint.html">The Sprint</a></li><li><a href="diagnostic.html">Diagnostic</a></li><li><a href="index.html#engage">Engage</a></li></ul></div>
     <div><h4>Firm</h4><ul><li><a href="about.html">About Sean</a></li><li><a href="insights.html">Insights</a></li><li><a href="index.html#engage">Contact</a></li></ul></div>
-    <div><h4>Address</h4><ul><li>United Kingdom</li><li><a href="mailto:hello@leafcutterventures.co.uk">hello@leafcutterventures.co.uk</a></li></ul></div>
+    <div><h4>Address</h4><ul><li>Norwich, United Kingdom</li><li><a href="mailto:sean.cannon@leafcutterventures.co.uk">sean.cannon@leafcutterventures.co.uk</a></li></ul></div>
   </div>
   <div class="footer-bottom">
     <span>© <span data-year>2026</span> Leafcutter Ventures Ltd</span>
